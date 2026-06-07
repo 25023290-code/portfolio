@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Mai Phạm Quốc Khánh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabinet+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ── DESIGN TOKENS ──────────────────────────────────────── */
+    :root {
+      --bg:        #080a0f;
+      --surface:   rgba(255,255,255,0.03);
+      --surface2:  rgba(255,255,255,0.055);
+      --border:    rgba(255,255,255,0.07);
+      --border-h:  rgba(255,255,255,0.15);
+      --accent:    #b5f0c8;     /* soft mint */
+      --accent2:   #7ec8e3;     /* sky blue */
+      --accent3:   #f0b5b5;     /* rose */
+      --amber:     #f0d57e;
+      --text:      #eff2f8;
+      --muted:     #8892a4;
+      --faint:     rgba(255,255,255,0.04);
+      --font-disp: 'Instrument Serif', serif;
+      --font-body: 'Cabinet Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --r:         18px;
+      --r-sm:      10px;
+      --blur:      blur(24px);
+      --shadow:    0 40px 80px rgba(0,0,0,.7);
+      --shadow-sm: 0 4px 20px rgba(0,0,0,.4);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html, body {
+      width:100%; height:100%; overflow:hidden;
+      background:var(--bg); color:var(--text);
+      font-family:var(--font-body);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ── CANVAS BACKGROUND ──────────────────────────────────── */
+    .canvas {
+      position:fixed; inset:0; z-index:-1; overflow:hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 5%,  rgba(26,45,60,.9) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 45% at 85% 85%, rgba(12,25,18,.9) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 50% 50%, rgba(10,14,22,.5) 0%, transparent 70%),
+        #080a0f;
+    }
+    .canvas::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(circle, rgba(181,240,200,.05) 1px, transparent 1px),
+        radial-gradient(circle, rgba(126,200,227,.03) 1px, transparent 1px);
+      background-size:60px 60px, 100px 100px;
+      background-position:0 0, 30px 30px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+    .orb { position:absolute; border-radius:50%; pointer-events:none; }
+    .orb-1 { width:700px; height:700px; filter:blur(120px); background:rgba(181,240,200,.055); top:-200px; left:-250px; animation:drift 18s ease-in-out infinite alternate; }
+    .orb-2 { width:550px; height:550px; filter:blur(100px); background:rgba(126,200,227,.04); bottom:-150px; right:-100px; animation:drift 22s ease-in-out infinite alternate-reverse; }
+    .orb-3 { width:350px; height:350px; filter:blur(80px); background:rgba(240,181,181,.04); top:45%; left:55%; animation:drift 15s ease-in-out infinite alternate; }
+    @keyframes drift {
+      from { transform:translate(0,0) scale(1); }
+      to   { transform:translate(30px,20px) scale(1.05); }
+    }
+
+    /* ── NAVBAR ─────────────────────────────────────────────── */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      height:62px; display:flex; align-items:center;
+      justify-content:space-between; padding:0 5%;
+      background:rgba(8,10,15,.75); backdrop-filter:var(--blur);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-brand { display:flex; align-items:center; gap:13px; }
+    .nav-monogram {
+      width:36px; height:36px; border-radius:9px; flex-shrink:0;
+      background:linear-gradient(135deg, rgba(181,240,200,.2), rgba(126,200,227,.15));
+      border:1px solid rgba(181,240,200,.25);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-disp); font-style:italic; font-size:17px; color:var(--accent);
+      box-shadow:0 0 20px rgba(181,240,200,.1);
+    }
+    .nav-name { font-family:var(--font-body); font-weight:700; font-size:15px; letter-spacing:-.01em; }
+    .nav-sub  { font-size:11px; color:var(--muted); margin-top:1px; letter-spacing:.02em; }
+
+    .nav-links { display:flex; gap:3px; }
+    .nav-btn {
+      border:none; background:none; cursor:pointer;
+      padding:8px 16px; border-radius:var(--r-sm);
+      font-family:var(--font-body); font-size:13.5px; font-weight:600;
+      color:var(--muted); display:flex; align-items:center; gap:7px;
+      transition:all .22s; letter-spacing:.01em;
+    }
+    .nav-btn:hover { background:var(--surface2); color:var(--text); }
+    .nav-btn.active {
+      background:linear-gradient(135deg, rgba(181,240,200,.12), rgba(126,200,227,.08));
+      color:var(--accent); border:1px solid rgba(181,240,200,.18);
+    }
+    .nav-btn i { font-size:12px; opacity:.85; }
+
+    /* ── PAGE SYSTEM ────────────────────────────────────────── */
+    .shell { position:absolute; top:62px; left:0; right:0; bottom:0; }
+    .page {
+      display:none; position:absolute; inset:0;
+      overflow-y:auto; padding:52px 5% 100px;
+      animation:fadeUp .38s cubic-bezier(.22,.68,0,1.2) forwards;
+      scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.08) transparent;
+    }
+    .page.active { display:block; }
+    .page::-webkit-scrollbar { width:4px; }
+    .page::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(14px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── CARD ───────────────────────────────────────────────── */
+    .card {
+      max-width:940px; margin:0 auto;
+      background:var(--surface); backdrop-filter:var(--blur);
+      border:1px solid var(--border); border-radius:var(--r);
+      padding:52px; box-shadow:var(--shadow);
+    }
+
+    /* ── HOME / HERO ────────────────────────────────────────── */
+    .hero { display:flex; align-items:flex-start; justify-content:space-between; gap:44px; margin-bottom:52px; }
+    .hero-body { flex:1; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family:var(--font-mono); font-size:11px;
+      letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+      margin-bottom:20px;
+    }
+    .eyebrow::before { content:''; width:20px; height:1px; background:var(--accent); display:block; }
+    .hero-title {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:clamp(38px,5.5vw,58px); font-weight:400;
+      line-height:1.08; margin-bottom:18px; letter-spacing:-.02em;
+      color:var(--text);
+    }
+    .hero-title span { color:var(--accent); }
+    .hero-desc { font-size:15.5px; color:var(--muted); line-height:1.85; margin-bottom:28px; max-width:500px; }
+    .hero-desc strong { color:var(--text); font-weight:600; }
+
+    .badge-strip { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:28px; }
+    .badge {
+      padding:5px 14px; border-radius:50px;
+      font-size:12.5px; font-weight:600;
+      border:1px solid var(--border); background:var(--surface2); color:var(--muted);
+      display:inline-flex; align-items:center; gap:6px; transition:all .22s;
+    }
+    .badge:hover { border-color:rgba(181,240,200,.3); color:var(--accent); }
+    .badge i { font-size:10.5px; }
+
+    .id-strip { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px; }
+    .id-tag {
+      padding:7px 18px; border-radius:50px;
+      font-size:13px; font-weight:700; letter-spacing:.02em;
+      background:rgba(126,200,227,.08); color:var(--accent2);
+      border:1px solid rgba(126,200,227,.2);
+    }
+
+    .btn-row { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn {
+      padding:10px 22px; border:none; border-radius:var(--r-sm);
+      font-family:var(--font-body); font-size:14px; font-weight:700;
+      cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+      transition:all .22s; text-decoration:none; letter-spacing:.01em;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#080a0f; box-shadow:0 4px 24px rgba(181,240,200,.22);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(181,240,200,.32); }
+    .btn-ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+    .btn-ghost:hover { background:var(--faint); border-color:var(--border-h); transform:translateY(-2px); }
+    .btn-sm { padding:7px 15px; font-size:13px; border-radius:8px; }
+
+    /* Avatar */
+    .hero-visual { position:relative; flex-shrink:0; }
+    .avatar-ring {
+      width:155px; height:155px; border-radius:22px;
+      background:linear-gradient(135deg, rgba(181,240,200,.12), rgba(126,200,227,.08));
+      border:1px solid rgba(181,240,200,.2);
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-disp); font-style:italic; font-size:52px; color:var(--accent);
+      transform:rotate(3deg); transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+      box-shadow:var(--shadow), 0 0 40px rgba(181,240,200,.06);
+      overflow:hidden;
+    }
+    .avatar-ring:hover { transform:rotate(0deg) scale(1.04); }
+    .avatar-ring img { width:100%; height:100%; object-fit:cover; }
+    .status-indicator {
+      position:absolute; bottom:6px; right:6px;
+      width:13px; height:13px; border-radius:50%;
+      background:var(--accent); border:2px solid var(--bg);
+      box-shadow:0 0 12px rgba(181,240,200,.7);
+      animation:pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow:0 0 12px rgba(181,240,200,.7); }
+      50%      { box-shadow:0 0 22px rgba(181,240,200,.9); }
+    }
+
+    /* Info grid */
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:0; }
+    .info-box {
+      background:var(--surface2); border:1px solid var(--border);
+      border-radius:var(--r); padding:26px; transition:all .3s;
+    }
+    .info-box:hover { border-color:var(--border-h); transform:translateY(-3px); box-shadow:var(--shadow-sm); }
+    .ibox-icon {
+      width:36px; height:36px; border-radius:9px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:15px; margin-bottom:13px;
+    }
+    .ic-mint  { background:rgba(181,240,200,.1); color:var(--accent);  }
+    .ic-sky   { background:rgba(126,200,227,.1); color:var(--accent2); }
+    .ic-rose  { background:rgba(240,181,181,.1); color:var(--accent3); }
+    .ic-amber { background:rgba(240,213,126,.1); color:var(--amber);   }
+    .info-box h3 { font-size:14.5px; font-weight:700; margin-bottom:9px; letter-spacing:-.01em; }
+    .info-box p  { font-size:13.5px; color:var(--muted); line-height:1.78; text-align:justify; }
+
+    /* Skills */
+    .skills-section { margin-top:32px; }
+    .section-label {
+      font-family:var(--font-mono); font-size:10.5px;
+      letter-spacing:.17em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;
+    }
+    .skill-grid { display:flex; flex-wrap:wrap; gap:9px; }
+    .skill-pill {
+      padding:6px 13px; border-radius:7px; font-size:12.5px; font-weight:600;
+      border:1px solid var(--border); background:var(--surface2); color:var(--text);
+      display:inline-flex; align-items:center; gap:6px; transition:all .22s;
+    }
+    .skill-pill .dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+    .skill-pill:hover { border-color:rgba(181,240,200,.3); color:var(--accent); }
+
+    /* ── PROJECTS PAGE ──────────────────────────────────────── */
+    .page-heading {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:clamp(28px,4vw,42px); font-weight:400;
+      text-align:center; margin-bottom:8px; letter-spacing:-.02em;
+      background:linear-gradient(135deg, var(--text) 50%, var(--accent));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .page-sub { text-align:center; color:var(--muted); font-size:14.5px; margin-bottom:40px; }
+
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(268px,1fr)); gap:18px; }
+    .proj-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--r); padding:28px; cursor:pointer;
+      transition:all .32s cubic-bezier(.22,.68,0,1.05);
+      position:relative; overflow:hidden;
+    }
+    .proj-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      opacity:0; transition:opacity .32s;
+    }
+    .proj-card:hover {
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+      border-color:rgba(181,240,200,.25);
+    }
+    .proj-card:hover::before { opacity:.04; }
+    .proj-num {
+      font-family:var(--font-mono); font-size:34px; font-weight:500;
+      color:rgba(181,240,200,.1); margin-bottom:14px; line-height:1;
+      position:relative; z-index:1;
+    }
+    .proj-icon {
+      width:42px; height:42px; border-radius:11px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:17px; margin-bottom:14px; position:relative; z-index:1;
+    }
+    .proj-card h4 {
+      font-family:var(--font-body); font-size:15.5px; font-weight:700;
+      line-height:1.4; margin-bottom:9px; position:relative; z-index:1;
+    }
+    .proj-card p { font-size:13px; color:var(--muted); line-height:1.65; position:relative; z-index:1; }
+    .proj-arrow {
+      position:absolute; bottom:18px; right:18px;
+      width:30px; height:30px; border-radius:7px;
+      background:var(--surface2); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:11px; color:var(--muted); transition:all .25s; z-index:1;
+    }
+    .proj-card:hover .proj-arrow {
+      background:rgba(181,240,200,.12); border-color:rgba(181,240,200,.28);
+      color:var(--accent); transform:translate(2px,-2px);
+    }
+
+    /* ── DETAIL PAGE ────────────────────────────────────────── */
+    .detail-header {
+      display:flex; align-items:flex-start; gap:20px;
+      margin-bottom:36px; padding-bottom:28px;
+      border-bottom:1px solid var(--border);
+    }
+    .detail-back { flex-shrink:0; margin-top:2px; }
+    .detail-meta { flex:1; }
+    .detail-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      font-family:var(--font-mono); font-size:10.5px;
+      text-transform:uppercase; letter-spacing:.12em;
+      color:var(--accent); margin-bottom:8px;
+    }
+    .detail-meta h2 {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:22px; font-weight:400; line-height:1.3; letter-spacing:-.01em;
+    }
+
+    /* Content body styles */
+    .content-body {
+      font-size:14.5px; color:var(--text); line-height:1.88;
+    }
+    .content-body p { margin-bottom:14px; color:var(--muted); text-align:justify; }
+    .content-body strong { color:var(--text); font-weight:700; }
+    .content-body em { color:rgba(181,240,200,.85); font-style:italic; }
+    .content-body ul, .content-body ol { margin-left:22px; margin-bottom:18px; }
+    .content-body li { margin-bottom:8px; color:var(--muted); }
+    .content-body li strong { color:var(--text); }
+    .content-body hr { border:0; border-top:1px solid var(--border); margin:28px 0; }
+    .content-body ul ul, .content-body ol ul { margin-top:8px; }
+
+    .section-title {
+      font-family:var(--font-body); font-size:16px; font-weight:700; letter-spacing:-.01em;
+      color:var(--accent); margin:28px 0 12px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .section-title i { font-size:13px; opacity:.8; }
+
+    /* ── SUMMARY PAGE ───────────────────────────────────────── */
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:36px; }
+    .stat-box {
+      background:var(--surface2); border:1px solid var(--border);
+      border-radius:var(--r-sm); padding:22px; text-align:center;
+      transition:all .25s;
+    }
+    .stat-box:hover { border-color:rgba(181,240,200,.2); transform:translateY(-2px); }
+    .stat-num {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:40px; line-height:1; color:var(--accent); margin-bottom:6px;
+    }
+    .stat-label { font-size:12px; color:var(--muted); letter-spacing:.03em; }
+
+    .reflect-wrap { display:flex; flex-direction:column; gap:16px; }
+    .reflect-box {
+      background:var(--surface2); border:1px solid var(--border);
+      border-left:3px solid transparent; border-radius:var(--r);
+      padding:30px; transition:all .3s;
+    }
+    .reflect-box:hover { transform:translateX(5px); }
+    .r1 { border-left-color:var(--accent); }
+    .r2 { border-left-color:var(--accent2); }
+    .r3 { border-left-color:var(--amber); }
+    .reflect-box h3 { font-size:16px; font-weight:700; margin-bottom:11px; letter-spacing:-.01em; }
+    .r1 h3 { color:var(--accent); }
+    .r2 h3 { color:var(--accent2); }
+    .r3 h3 { color:var(--amber); }
+    .reflect-box p { font-size:14.5px; color:var(--muted); line-height:1.82; text-align:justify; }
+    .reflect-box strong { color:var(--text); }
+
+    /* Page title for summary */
+    .summary-title {
+      font-family:var(--font-disp); font-style:italic;
+      font-size:clamp(26px,4vw,38px); text-align:center;
+      margin-bottom:8px; letter-spacing:-.02em;
+      background:linear-gradient(135deg, var(--text), var(--accent));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width:768px) {
+      .hero { flex-direction:column-reverse; text-align:center; }
+      .hero-desc { max-width:100%; }
+      .badge-strip, .btn-row, .id-strip { justify-content:center; }
+      .info-grid { grid-template-columns:1fr; }
+      .stats-row { grid-template-columns:1fr 1fr; }
+      .card { padding:28px 20px; }
+      .detail-header { flex-direction:column; }
+    }
+    @media (max-width:480px) {
+      .nav-btn span { display:none; }
+      .stats-row { grid-template-columns:1fr; }
+      .card { padding:22px 16px; }
+    }
+
+    /* ── PDF VIEWER ─────────────────────────────────────────── */
+    .pdf-viewer-wrap {
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+      background: #1a1a2e;
+      position: relative;
+    }
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pdf-toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pdf-nav-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 13px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pdf-nav-btn:hover:not(:disabled) { background: rgba(181,240,200,.12); border-color: rgba(181,240,200,.3); color: var(--accent); }
+    .pdf-nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .pdf-page-info { font-size: 13px; color: var(--muted); font-family: var(--font-mono); white-space: nowrap; }
+    .pdf-download-btn {
+      background: rgba(181,240,200,.08);
+      border: 1px solid rgba(181,240,200,.2);
+      color: var(--accent);
+      border-radius: 7px;
+      padding: 5px 13px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pdf-download-btn:hover { background: rgba(181,240,200,.16); }
+    .pdf-canvas-container {
+      overflow-y: auto;
+      max-height: 750px;
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.1) transparent;
+    }
+    .pdf-canvas-container::-webkit-scrollbar { width: 4px; }
+    .pdf-canvas-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .pdf-page-canvas {
+      display: block;
+      max-width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    }
+    .pdf-loading {
+      display: flex; align-items: center; justify-content: center;
+      height: 200px; color: var(--muted); font-size: 14px; gap: 10px;
+    }
+    .pdf-loading-spinner {
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pdf-error { padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+    .pdf-error a { color: var(--accent); }
+    @media (max-width: 480px) {
+      .pdf-canvas-container { max-height: 500px; }
+      .pdf-toolbar { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── NAVBAR ──────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-monogram">H</div>
+      <div>
+        <div class="nav-name">Mai Phạm Quốc Khánh</div>
+        <div class="nav-sub">Portfolio K70 · VNU-UET</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="navTo('home',this)">
+        <i class="fas fa-user-astronaut"></i><span>Hồ Sơ</span>
+      </button>
+      <button class="nav-btn" onclick="navTo('projects',this)">
+        <i class="fas fa-layer-group"></i><span>Dự Án</span>
+      </button>
+      <button class="nav-btn" onclick="navTo('summary',this)">
+        <i class="fas fa-flag-checkered"></i><span>Tổng Kết</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="shell">
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: HỒ SƠ
+    ══════════════════════════════════════════════════════════ -->
+    <div id="home" class="page active">
+      <div class="card">
+
+        <div class="hero">
+          <div class="hero-body">
+            <div class="eyebrow">
+              <i class="fas fa-microchip"></i> Công nghệ số &amp; Trí tuệ nhân tạo
+            </div>
+            <h1 class="hero-title">
+              Xin chào, tôi là<br><span>Mai Phạm Quốc Khánh</span>
+            </h1>
+            <p class="hero-desc">
+              Sinh viên K70 — <strong>Trường Đại học Công nghệ (VNU-UET)</strong>.
+              Chuyên ngành Hệ Thống Thông Tin. Định hướng trở thành Business Analyst.
+            </p>
+            <div class="id-strip">
+              <span class="id-tag">Mã lớp: VNU1001_E252013</span>
+              <span class="id-tag">Mã SV: 25023290</span>
+            </div>
+            <div class="badge-strip">
+              <span class="badge"><i class="fas fa-code"></i> Java / Python</span>
+              <span class="badge"><i class="fas fa-brain"></i> Machine Learning</span>
+              <span class="badge"><i class="fas fa-paint-brush"></i> Digital Art</span>
+              <span class="badge"><i class="fas fa-gamepad"></i> Game Tester</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+                <i class="fas fa-compass"></i> Khám phá dự án
+              </button>
+              <button class="btn btn-ghost" onclick="navTo('summary', document.querySelectorAll('.nav-btn')[2])">
+                <i class="fas fa-flag-checkered"></i> Tổng kết
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="avatar-ring">
+              <!-- <img src="avatar.jpg" alt="Mai Phạm Quốc Khánh" /> -->
+              ĐH
+            </div>
+            <div class="status-indicator"></div>
+          </div>
+        </div>
+
+        <div class="info-grid" style="margin-bottom:32px;">
+          <div class="info-box">
+            <div class="ibox-icon ic-mint"><i class="fas fa-bullseye"></i></div>
+            <h3>Mục tiêu &amp; Triết lý học tập</h3>
+            <p>Mục tiêu của tôi là làm chủ kiến thức và kỹ năng trong lĩnh vực Hệ thống Thông tin và Trí tuệ nhân tạo. Công nghệ cần có tư duy phản biện và khả năng giải quyết vấn đề chứ không chỉ đơn giản biết gõ lệnh.</p>
+          </div>
+          <div class="info-box">
+            <div class="ibox-icon ic-sky"><i class="fas fa-cube"></i></div>
+            <h3>Mục tiêu của Portfolio</h3>
+            <p>Portfolio này hệ thống hóa toàn bộ kiến thức môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo". Không chỉ lưu trữ dự án cá nhân mà còn thể hiện tư duy tổ chức dữ liệu, khả năng nghiên cứu và ứng dụng AI có trách nhiệm.</p>
+          </div>
+        </div>
+
+        <div class="skills-section">
+          <div class="section-label">Kỹ năng kỹ thuật</div>
+          <div class="skill-grid">
+            <span class="skill-pill"><span class="dot" style="background:#b5f0c8"></span>Python</span>
+            <span class="skill-pill"><span class="dot" style="background:#7ec8e3"></span>Java</span>
+            <span class="skill-pill"><span class="dot" style="background:#f0b5b5"></span>Machine Learning</span>
+            <span class="skill-pill"><span class="dot" style="background:#c4a8f0"></span>Phân tích dữ liệu</span>
+            <span class="skill-pill"><span class="dot" style="background:#f0d57e"></span>Prompt Engineering</span>
+            <span class="skill-pill"><span class="dot" style="background:#86efac"></span>HTML / CSS / JS</span>
+            <span class="skill-pill"><span class="dot" style="background:#f97316"></span>Git &amp; GitHub</span>
+            <span class="skill-pill"><span class="dot" style="background:#60a5fa"></span>AI Tạo sinh</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: DỰ ÁN
+    ══════════════════════════════════════════════════════════ -->
+    <div id="projects" class="page">
+      <h2 class="page-heading">Khám Phá Các Dự Án</h2>
+      <p class="page-sub">Sáu bài thực hành khám phá toàn cảnh công nghệ số và ứng dụng trí tuệ nhân tạo</p>
+      <div class="projects-grid">
+
+        <div class="proj-card" onclick="openDetail(1)">
+          <div class="proj-num">01</div>
+          <div class="proj-icon ic-mint"><i class="fas fa-folder-tree"></i></div>
+          <h4>Quản lý dữ liệu &amp; Tệp tin</h4>
+          <p>Thao tác cơ bản với tệp tin và thư mục, tổ chức dữ liệu khoa học trên máy tính cá nhân.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="proj-card" onclick="openDetail(2)">
+          <div class="proj-num">02</div>
+          <div class="proj-icon ic-sky"><i class="fas fa-search"></i></div>
+          <h4>Tìm kiếm &amp; Đánh giá thông tin học thuật</h4>
+          <p>Phát triển kỹ năng tìm kiếm và đánh giá mức độ tin cậy của các nguồn thông tin.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="proj-card" onclick="openDetail(3)">
+          <div class="proj-num">03</div>
+          <div class="proj-icon ic-rose"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h4>Nghệ thuật Prompt Engineering</h4>
+          <p>Viết prompt hiệu quả để tận dụng tối đa khả năng của các mô hình ngôn ngữ lớn.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="proj-card" onclick="openDetail(4)">
+          <div class="proj-num">04</div>
+          <div class="proj-icon ic-amber"><i class="fas fa-diagram-project"></i></div>
+          <h4>Quản lý dự án &amp; Hợp tác trực tuyến</h4>
+          <p>Sử dụng công cụ hợp tác số để quản lý và thực hiện dự án nhóm hiệu quả.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="proj-card" onclick="openDetail(5)">
+          <div class="proj-num">05</div>
+          <div class="proj-icon ic-mint"><i class="fas fa-palette"></i></div>
+          <h4>Sáng tạo nội dung với AI tạo sinh</h4>
+          <p>Tạo ra ấn phẩm trực quan kết hợp Gemini, DALL-E 3 và Canva AI.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <div class="proj-card" onclick="openDetail(6)">
+          <div class="proj-num">06</div>
+          <div class="proj-icon ic-sky"><i class="fas fa-scale-balanced"></i></div>
+          <h4>Đạo đức &amp; AI có trách nhiệm</h4>
+          <p>Phân tích vấn đề đạo đức AI trong học thuật và xây dựng bộ nguyên tắc T.R.U.S.T.S.</p>
+          <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 1
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-1" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-folder-tree"></i> Bài 01</div>
+            <h2>Thao tác cơ bản với tệp tin và thư mục</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu bài tập</h3>
+          <ul>
+            <li>Làm quen với việc sử dụng File Explorer trong hệ điều hành Windows.</li>
+            <li>Thực hành các thao tác cơ bản với tệp tin và thư mục: tạo mới, đổi tên, sao chép, di chuyển, xóa và khôi phục dữ liệu.</li>
+            <li>Hình thành thói quen tổ chức và quản lý dữ liệu khoa học trên máy tính cá nhân.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Nội dung và các bước thực hiện</h3>
+          <ol>
+            <li><strong>Mở File Explorer:</strong> Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.</li>
+            <li><strong>Truy cập ổ đĩa/thư mục:</strong> Ở cột bên trái, nhấp vào This PC, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ D: hoặc E:).</li>
+            <li><strong>Tạo thư mục mới:</strong> Nhấp chuột phải vào khoảng trống → New → Folder. Đặt tên <em>ThucHanh_hotensinhvien</em>. Nhấn Enter.</li>
+            <li><strong>Tạo tệp tin văn bản:</strong> Vào thư mục vừa tạo. Nhấp chuột phải → New → Text Document. Đặt tên là <em>GhiChu.txt</em>.</li>
+            <li><strong>Đổi tên tệp tin:</strong> Chuột phải vào GhiChu.txt → Rename → đổi thành <em>GhiChuQuanTrong.txt</em>.</li>
+            <li><strong>Tạo thư mục con:</strong> Chuột phải → New → Folder → đặt tên <em>TaiLieu</em>.</li>
+            <li><strong>Sao chép tệp tin (Copy &amp; Paste):</strong>
+              <ul>
+                <li>Chuột phải vào GhiChuQuanTrong.txt → Copy (hoặc Ctrl+C).</li>
+                <li>Vào thư mục TaiLieu → Paste (hoặc Ctrl+V).</li>
+              </ul>
+            </li>
+            <li><strong>Di chuyển tệp tin (Cut &amp; Paste):</strong>
+              <ul>
+                <li>Tạo tệp mới <em>DiChuyen.txt</em> trong thư mục gốc.</li>
+                <li>Chuột phải → Cut (Ctrl+X) → vào TaiLieu → Paste.</li>
+              </ul>
+            </li>
+            <li><strong>Xóa tệp tin:</strong> Chuột phải vào GhiChuQuanTrong.txt → Delete (chuyển vào Thùng rác).</li>
+            <li><strong>Xóa vĩnh viễn:</strong> Chọn DiChuyen.txt, nhấn Shift+Delete → xác nhận xóa vĩnh viễn.</li>
+            <li><strong>Khôi phục từ Thùng rác:</strong> Mở Recycle Bin → chuột phải GhiChuQuanTrong.txt → Restore.</li>
+          </ol>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. Nhận xét và đánh giá</h3>
+          <p>Qua bài thực hành này, em đã nắm vững các thao tác cơ bản với tệp tin và thư mục trong hệ điều hành Windows. Những kỹ năng này rất cần thiết cho việc học tập, lưu trữ và quản lý dữ liệu một cách khoa học và hiệu quả.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> IV. Tài liệu hướng dẫn thực hành</h3>
+          <p>File PDF hướng dẫn chi tiết từng bước thực hiện bài tập, bao gồm hình ảnh minh hoạ:</p>
+          <div class="pdf-viewer-wrap" data-pdf="BTTUAN1.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="BTTUAN1.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 2
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-2" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-search"></i> Bài 02</div>
+            <h2>Tìm kiếm và đánh giá thông tin học thuật</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu bài tập</h3>
+          <ul>
+            <li>Phát triển kỹ năng tìm kiếm thông tin học thuật phục vụ học tập và nghiên cứu.</li>
+            <li>Biết cách đánh giá mức độ tin cậy của các nguồn thông tin khác nhau.</li>
+            <li>Hình thành tư duy chọn lọc và sử dụng tài liệu tham khảo một cách khoa học.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Chủ đề nghiên cứu</h3>
+          <p><strong>Ảnh hưởng của Trí tuệ Nhân tạo sinh tạo (Generative AI) đến tính liêm chính học thuật trong giáo dục đại học.</strong></p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. Phạm vi và phương pháp tìm kiếm</h3>
+          <p>Để đảm bảo tính đa chiều và độ tin cậy, em đã sử dụng 5 loại nguồn khác nhau:</p>
+          <ul>
+            <li>Cơ sở dữ liệu học thuật: Google Scholar, ResearchGate</li>
+            <li>Tạp chí khoa học chuyên ngành có bình duyệt (Peer-reviewed Journals)</li>
+            <li>Sách chuyên khảo (Monographs/Academic Books)</li>
+            <li>Tài liệu mở từ tổ chức quốc tế (UNESCO, ...)</li>
+            <li>Báo cáo kỹ thuật từ các tổ chức công nghệ giáo dục</li>
+          </ul>
+          <p><strong>Từ khoá sử dụng:</strong></p>
+          <ul>
+            <li>Tiếng Anh: <em>"Generative AI"</em>, <em>"ChatGPT in higher education"</em>, <em>"academic integrity"</em>, <em>"AI plagiarism"</em>, <em>"student cheating AI"</em>.</li>
+            <li>Tiếng Việt: <em>"Trí tuệ nhân tạo giáo dục đại học"</em>, <em>"liêm chính học thuật"</em>, <em>"đạo văn AI"</em>.</li>
+            <li>Toán tử Boolean: Sử dụng AND, OR và dấu ngoặc kép để thu hẹp kết quả.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> IV. Nhận xét và kết luận</h3>
+          <p>Qua quá trình tìm kiếm và đánh giá tài liệu, em nhận thấy các bài báo khoa học và sách chuyên khảo có độ tin cậy cao do được xuất bản bởi các tạp chí uy tín, có quy trình đánh giá bởi các chuyên gia. Các tài liệu có nguồn mở trên Internet cũng có giá trị tham khảo nếu đến từ những tổ chức lớn hay các trường đại học danh tiếng.</p>
+          <p>Bài tập này đã giúp em nâng cao khả năng chọn lọc thông tin, biết cách phân biệt các nguồn thông tin thiếu độ tin cậy và hỗ trợ phục vụ tốt hơn cho học tập cũng như nghiên cứu.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> V. Báo cáo chi tiết</h3>
+          <p>File PDF báo cáo đầy đủ quá trình nghiên cứu và đánh giá nguồn tài liệu học thuật:</p>
+          <div class="pdf-viewer-wrap" data-pdf="Bai_02.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="Bai_02.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 3
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-3" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-wand-magic-sparkles"></i> Bài 03</div>
+            <h2>Viết Prompt hiệu quả cho các tác vụ học tập</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu</h3>
+          <p>Bài tập nhằm phát triển kỹ năng viết prompt hiệu quả để tận dụng tối đa khả năng của các mô hình ngôn ngữ lớn như ChatGPT hay Gemini trong học tập. Qua đó, sinh viên hiểu được tầm quan trọng của việc đặt câu hỏi đúng, rõ ràng và có cấu trúc khi sử dụng AI.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Nội dung thực hiện</h3>
+          <ul>
+            <li><strong>Tác vụ 1:</strong> Tóm tắt một bài đọc/tài liệu học thuật (Chủ đề: Ảnh hưởng của AI trong giáo dục)</li>
+            <li><strong>Tác vụ 2:</strong> Giải thích một khái niệm phức tạp (Chủ đề: Công nghệ Blockchain)</li>
+            <li><strong>Tác vụ 3:</strong> Tạo bộ câu hỏi ôn tập cho một chủ đề (Chủ đề: Quá trình Quang hợp)</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. So sánh và phân tích hiệu quả các prompt</h3>
+          <p>Qua thử nghiệm và đối chiếu kết quả, có thể rút ra: <strong>chất lượng đầu ra của AI phụ thuộc trực tiếp vào mức độ chi tiết và cấu trúc logic của đầu vào</strong>. Các prompt nâng cao đạt hiệu quả vượt trội nhờ áp dụng role prompting và định hướng cấu trúc đầu ra.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> IV. Mô hình 4 chữ C — Nguyên tắc cốt lõi</h3>
+          <ul>
+            <li><strong>Context (Bối cảnh):</strong> Luôn cho AI biết bạn là ai, đang học môn gì, ở trình độ nào và mục đích sử dụng kết quả.</li>
+            <li><strong>Character (Vai trò):</strong> Gắn "chức danh" cho AI (Giáo sư, Gia sư, Nhà phê bình) để nhận được góc nhìn phù hợp nhất.</li>
+            <li><strong>Constraints (Giới hạn):</strong> Đưa ra rào cản về độ dài, loại bỏ thông tin không mong muốn (VD: <em>"Không dùng thuật ngữ chuyên ngành"</em>).</li>
+            <li><strong>Clear Format (Định dạng rõ ràng):</strong> Cung cấp biểu mẫu hoặc ví dụ về cách trình bày thông tin (Bảng, Markdown, Danh sách).</li>
+          </ul>
+          <p><strong>Mẹo bổ sung:</strong></p>
+          <ul>
+            <li><strong>Iterative Refinement:</strong> Đừng mong đợi prompt đầu tiên hoàn hảo. Hãy tinh chỉnh dần trong cùng đoạn chat.</li>
+            <li><strong>Yêu cầu tính phản biện:</strong> Prompt: <em>"Tôi đang hiểu khái niệm này theo cách [A]. Hãy chỉ ra những lỗ hổng trong tư duy của tôi."</em></li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> V. Kết luận</h3>
+          <p><strong>Nhận xét:</strong> Cách thiết lập câu lệnh (prompt) quyết định trực tiếp đến chất lượng đầu ra của AI. Prompt càng chi tiết và đúng trọng tâm, kết quả trả về càng bám sát yêu cầu.</p>
+          <p><strong>Kết luận:</strong> AI suy cho cùng vẫn chỉ là công cụ. Hiệu quả thực sự nằm ở tư duy logic và cách đặt vấn đề của người học. Việc rèn luyện kỹ năng prompt không chỉ giúp khai thác tối đa thế mạnh AI mà còn rèn tính chủ động và đảm bảo liêm chính học thuật.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> VI. Báo cáo chi tiết</h3>
+          <p>File PDF báo cáo đầy đủ quá trình xây dựng, thử nghiệm và phân tích hiệu quả các prompt:</p>
+          <div class="pdf-viewer-wrap" data-pdf="Bai_03.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="Bai_03.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 4
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-4" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-diagram-project"></i> Bài 04</div>
+            <h2>Giao tiếp và hợp tác trong môi trường số</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu</h3>
+          <p>Bài tập nhằm giúp em làm quen và thành thạo các công cụ hợp tác trực tuyến để quản lý và thực hiện dự án nhóm một cách hiệu quả, đồng thời rèn luyện kỹ năng làm việc nhóm và giao tiếp trong môi trường số.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Nội dung thực hiện</h3>
+          <p><strong>1. Lựa chọn dự án nhóm</strong></p>
+          <p>Nhóm thống nhất thực hiện: <strong>"Thiết kế và lập trình một hệ thống cơ điện tử cơ bản"</strong>.</p>
+          <p><strong>2. Các công cụ hợp tác trực tuyến</strong></p>
+          <ul>
+            <li><strong>Quản lý dự án:</strong> Trello</li>
+            <li><strong>Soạn thảo cộng tác:</strong> Google Docs / Sheets</li>
+            <li><strong>Lưu trữ tệp tin:</strong> Google Drive</li>
+            <li><strong>Giao tiếp nhóm:</strong> Discord</li>
+          </ul>
+          <p><strong>3. Thiết lập không gian làm việc chung</strong></p>
+          <ul>
+            <li>Tạo bảng làm việc Trello với các cột: Việc cần làm → Đang thực hiện → Chờ kiểm tra → Hoàn thành.</li>
+            <li>Mời tất cả thành viên tham gia qua email.</li>
+            <li>Tạo thư mục chung Google Drive, chia sẻ quyền chỉnh sửa và đặt liên kết Google Docs trong Trello.</li>
+          </ul>
+          <p><strong>4. Minh họa quá trình thực hiện</strong></p>
+          <ul>
+            <li>Giao diện bảng Trello và các nhiệm vụ được phân công.</li>
+            <li>Tài liệu Google Docs đang được chỉnh sửa chung.</li>
+            <li>Thư mục lưu trữ dự án trên Google Drive.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. Kết luận</h3>
+          <p><strong>Nhận xét:</strong> Việc sử dụng các công cụ hợp tác trực tuyến giúp quản lý dự án nhóm trở nên rõ ràng, khoa học và hiệu quả hơn. Các công cụ giúp nhóm theo dõi tiến độ, phối hợp công việc và trao đổi thuận tiện.</p>
+          <p><strong>Kết luận:</strong> Bài tập giúp em rèn luyện kỹ năng làm việc nhóm trong môi trường số. Việc thành thạo công cụ hợp tác trực tuyến là kỹ năng cần thiết trong bối cảnh học tập và làm việc hiện nay.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> IV. Báo cáo chi tiết</h3>
+          <p>File PDF báo cáo đầy đủ quá trình hợp tác trực tuyến và làm việc nhóm:</p>
+          <div class="pdf-viewer-wrap" data-pdf="Bai_04.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="Bai_04.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 5
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-5" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-palette"></i> Bài 05</div>
+            <h2>Sáng tạo nội dung số với AI</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu</h3>
+          <p>Tạo ra một ấn phẩm trực quan tóm tắt các ứng dụng cốt lõi của AI trong lĩnh vực Kỹ thuật Cơ điện tử, hướng tới đối tượng là sinh viên và người đam mê công nghệ.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Công cụ AI tạo sinh được sử dụng</h3>
+          <ol>
+            <li><strong>Google Gemini:</strong> Hỗ trợ lên ý tưởng, viết kịch bản và tóm tắt nội dung văn bản.</li>
+            <li><strong>DALL-E 3:</strong> Tạo hình ảnh minh họa kỹ thuật mang phong cách hiện đại.</li>
+            <li><strong>Canva AI (Magic Design):</strong> Hỗ trợ sắp xếp bố cục và thiết kế đồ họa tổng thể.</li>
+          </ol>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. Quá trình sáng tạo</h3>
+          <p><strong>Giai đoạn 1 — Lên ý tưởng với Google Gemini:</strong> Yêu cầu Gemini đóng vai chuyên gia Cơ điện tử để xây dựng dàn ý infographic chuyên nghiệp nhất.</p>
+          <p><strong>Giai đoạn 2 — Tạo hình ảnh với DALL-E 3:</strong> Tạo hình ảnh cánh tay robot làm việc với mạch điện tử. Chọn bức phù hợp nhất và chỉnh sửa bằng Photoshop để tăng tính chuyên ngành.</p>
+          <p><strong>Giai đoạn 3 — Thiết kế với Canva AI:</strong> Nhập nội dung và hình ảnh vào Canva, sau đó chủ động điều chỉnh màu sắc, font chữ, bố cục và lược bỏ các chi tiết dư thừa.</p>
+          <p><strong>Nguyên tắc thực hiện:</strong> AI đóng vai trợ lý phác thảo (≈40%); con người biên tập, xác thực kiến thức kỹ thuật và hoàn thiện thẩm mỹ (≈60%).</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> IV. So sánh các công cụ AI</h3>
+          <ul>
+            <li><strong>Google Gemini:</strong> Phản hồi nhanh, hiểu tiếng Việt xuất sắc, phân tích logic tốt — văn phong đôi khi còn máy móc.</li>
+            <li><strong>DALL-E 3:</strong> Tính thẩm mỹ cao, bám sát yêu cầu — dễ mắc "ảo giác" với bản vẽ kỹ thuật đòi hỏi độ chính xác cao.</li>
+            <li><strong>Canva AI:</strong> Trực quan, giảm 50% thời gian dựng bố cục — thiếu đột phá và đôi khi lỗi chữ tiếng Việt.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> V. Kết luận</h3>
+          <p>Dự án giúp em làm chủ chuỗi công cụ AI tạo sinh. Kết quả không chỉ là một Infographic chất lượng mà còn là sự nâng cấp tư duy hệ thống. AI là đòn bẩy sức mạnh tuyệt vời, nhưng điểm tựa để tạo ra nội dung thực sự có giá trị vẫn nằm ở tư duy phản biện và chuyên môn của con người.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> VI. Báo cáo chi tiết</h3>
+          <p>File PDF báo cáo đầy đủ dự án sáng tạo nội dung với AI tạo sinh:</p>
+          <div class="pdf-viewer-wrap" data-pdf="Bai_05.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="Bai_05.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: BÀI 6
+    ══════════════════════════════════════════════════════════ -->
+    <div id="project-detail-6" class="page">
+      <div class="card">
+        <div class="detail-header">
+          <div class="detail-back">
+            <button class="btn btn-ghost btn-sm" onclick="navTo('projects', document.querySelectorAll('.nav-btn')[1])">
+              <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+          </div>
+          <div class="detail-meta">
+            <div class="detail-chip"><i class="fas fa-scale-balanced"></i> Bài 06</div>
+            <h2>AI có trách nhiệm trong học thuật</h2>
+          </div>
+        </div>
+        <div class="content-body">
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> I. Mục tiêu</h3>
+          <p>Bài tập nhằm phát triển năng lực ứng dụng AI một cách có trách nhiệm, minh bạch và tuân thủ các chuẩn mực đạo đức trong học tập. Qua đó, em nhận thức sâu sắc ranh giới giữa khai thác AI như công cụ hỗ trợ đắc lực với các hành vi vi phạm liêm chính học thuật.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> II. Nội dung thực hiện</h3>
+          <p><strong>1. Nghiên cứu chính sách của trường đại học về AI</strong></p>
+          <p>Thông qua tìm hiểu quy định tại VNU và ĐH FPT, chính sách sử dụng AI thường xoay quanh 3 nguyên tắc cốt lõi:</p>
+          <ul>
+            <li><strong>AI là công cụ hỗ trợ, không phải tác giả:</strong> Sinh viên được phép dùng AI để tìm ý tưởng, lập dàn ý, tóm tắt tài liệu. Tuy nhiên, AI tuyệt đối không được coi là tác giả của bất kỳ công trình khoa học nào.</li>
+            <li><strong>Minh bạch và trích dẫn bắt buộc:</strong> Mọi phần nội dung có sự can thiệp của AI phải được khai báo và trích dẫn rõ ràng. Cố tình che giấu là đạo văn.</li>
+            <li><strong>Trách nhiệm giải trình (Accountability):</strong> Sinh viên là người chịu trách nhiệm cuối cùng về tính chính xác và đạo đức của mọi thông tin trong bài nộp.</li>
+          </ul>
+          <p><strong>2. Thực hiện nhiệm vụ học tập với AI</strong></p>
+          <p><em>Nhiệm vụ:</em> Viết bài tiểu luận ngắn (1500 từ) — Tác động của AI đến ngành Marketing số tại Việt Nam.</p>
+          <p><em>Các prompt đã sử dụng:</em></p>
+          <ul>
+            <li><strong>Prompt 1:</strong> <em>"Đóng vai một chuyên gia Marketing. Hãy lập cho tôi một dàn ý chi tiết cho bài tiểu luận 1500 từ về: 'Tác động của AI đến ngành Marketing số tại Việt Nam hiện nay'. Dàn ý cần có tính logic và số liệu thực tế."</em></li>
+            <li><strong>Prompt 2:</strong> <em>"Dựa vào phần 'Cá nhân hóa trải nghiệm' trong dàn ý trên, hãy viết một đoạn văn khoảng 250 từ phân tích cách AI giúp các sàn thương mại điện tử Việt Nam (Shopee, Tiki) gợi ý sản phẩm cho người dùng."</em></li>
+          </ul>
+          <p><em>Đánh giá và tích hợp đầu ra AI:</em></p>
+          <ul>
+            <li>Kiểm tra tính chính xác số liệu bằng báo cáo từ We Are Social, Statista.</li>
+            <li>Thay đổi ngôn từ "máy móc" của AI thành ngôn ngữ phù hợp.</li>
+            <li>Tự tìm số liệu thực tế để tránh hiện tượng AI hallucination.</li>
+            <li>Chỉnh sửa văn phong cho đồng nhất.</li>
+          </ul>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> III. Phân tích đạo đức khi sử dụng AI</h3>
+          <p><strong>3.1. Ranh giới hỗ trợ hợp lý và gian lận học thuật:</strong> AI là hỗ trợ hợp lý khi giúp gợi ý ý tưởng, dàn ý hoặc giải thích khái niệm. Sao chép nguyên văn nội dung AI và nộp như bài làm cá nhân là gian lận học thuật.</p>
+          <p><strong>3.2. Quyền sở hữu trí tuệ:</strong> Nội dung do AI tạo ra không hoàn toàn là sản phẩm trí tuệ của người học. Cần khai báo rõ ràng và không coi đó là sáng tạo cá nhân.</p>
+          <p><strong>3.3. Tác động đến phát triển kỹ năng:</strong> Nếu lạm dụng, sinh viên có thể trở nên phụ thuộc vào AI và giảm khả năng tư duy độc lập.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> IV. Bộ nguyên tắc T.R.U.S.T.S</h3>
+          <ol>
+            <li><strong>T — Transparency (Minh bạch tuyệt đối):</strong> Luôn khai báo rõ ràng AI nào đã được sử dụng, sử dụng cho công đoạn nào trong các bài tập nộp cho giảng viên.</li>
+            <li><strong>R — Responsibility (Chịu trách nhiệm cuối cùng):</strong> Tôi là người sở hữu bài viết, không phải AI. Chịu trách nhiệm 100% về tính chính xác của mọi thông tin.</li>
+            <li><strong>U — Unbiased Verification (Kiểm chứng độc lập):</strong> Không bao giờ tin tưởng tuyệt đối vào AI hallucination. Mọi số liệu, ngày tháng, tên riêng phải được cross-check với nguồn chính thống.</li>
+            <li><strong>S — Security (Bảo mật thông tin):</strong> Không nhập dữ liệu cá nhân nhạy cảm hoặc tài sản trí tuệ của trường vào các khung chat AI công cộng.</li>
+            <li><strong>T — Thinking First (Tư duy đi trước công cụ):</strong> Luôn tự suy nghĩ và vạch ra lập luận trước khi mở AI lên. Không để AI định hướng tư duy của mình.</li>
+            <li><strong>S — Skill Development (Phát triển kỹ năng):</strong> Chỉ dùng AI cho các công việc thủ công, lặp đi lặp lại. Tự mình thực hiện các công đoạn đòi hỏi tư duy phân tích sâu.</li>
+          </ol>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-caret-right"></i> V. Kết luận</h3>
+          <p>Thông qua quá trình thực hiện bài tập này, tôi đã nhận thức sâu sắc tầm quan trọng của việc ứng dụng AI một cách có trách nhiệm trong học thuật. Dù mang lại giá trị hỗ trợ to lớn, AI vẫn tiềm ẩn rủi ro vi phạm liêm chính học thuật nếu bị lạm dụng. Việc nghiêm túc tuân thủ chuẩn mực đạo đức, duy trì sự minh bạch và giữ vững tư duy độc lập chính là chìa khóa để biến AI thành trợ thủ đắc lực trong giáo dục đại học hiện đại.</p>
+          <hr>
+          <h3 class="section-title"><i class="fas fa-file-pdf"></i> VI. Báo cáo chi tiết</h3>
+          <p>File PDF báo cáo đầy đủ về sử dụng AI có trách nhiệm và đạo đức trong học thuật:</p>
+          <div class="pdf-viewer-wrap" data-pdf="Bai_06.pdf">
+            <div class="pdf-toolbar">
+              <div class="pdf-toolbar-left">
+                <button class="pdf-nav-btn pdf-btn-prev" disabled><i class="fas fa-chevron-left"></i> Trước</button>
+                <span class="pdf-page-info">Đang tải...</span>
+                <button class="pdf-nav-btn pdf-btn-next" disabled>Sau <i class="fas fa-chevron-right"></i></button>
+              </div>
+              <a class="pdf-download-btn" href="Bai_06.pdf" download target="_blank"><i class="fas fa-download"></i> Tải về</a>
+            </div>
+            <div class="pdf-canvas-container">
+              <div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE: TỔNG KẾT
+    ══════════════════════════════════════════════════════════ -->
+    <div id="summary" class="page">
+      <div class="card">
+        <h2 class="summary-title">Phản Tư Trưởng Thành</h2>
+        <p class="page-sub" style="margin-bottom:36px;">Nhìn lại hành trình — điều gì đã thay đổi, tôi đã xây dựng gì và tôi đang hướng đến đâu</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Dự án hoàn thành</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Công cụ thành thạo</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Bước chuyển tư duy</div>
+          </div>
+        </div>
+
+        <div class="reflect-wrap">
+          <div class="reflect-box r1">
+            <h3>1. Trải nghiệm &amp; Sự chuyển đổi tư duy</h3>
+            <p>Hành trình xây dựng Portfolio không chỉ là bài tập lắp ghép, mà là một quá trình "phản tư" (reflection) sâu sắc. Từ một sinh viên công nghệ, mình đã học được cách xâu chuỗi dữ liệu rời rạc thành một hệ sinh thái tri thức. Bài học lớn nhất không nằm ở việc biết dùng công cụ nào, mà là xác định được vị thế của bản thân: <strong>Mình là người làm chủ công nghệ, không phải thợ vận hành.</strong></p>
+          </div>
+          <div class="reflect-box r2">
+            <h3>2. Giá trị năng lực số</h3>
+            <p>Thông qua 6 dự án, khối lượng kỹ năng thu nạp được trải dài từ tổ chức dữ liệu, đánh giá nguồn tin học thuật đa chiều, cho đến kỹ thuật Prompt Engineering bậc cao. Việc đối mặt với rào cản đạo đức AI giúp mình hiểu rõ giá trị của liêm chính học thuật. Những kỹ năng số này chính là tấm hộ chiếu vững chắc nhất để tự tin bước vào môi trường nghiên cứu AI cấp cao hơn.</p>
+          </div>
+          <div class="reflect-box r3">
+            <h3>3. Thách thức &amp; Tầm nhìn tương lai</h3>
+            <p>Thách thức lớn nhất trong việc kiến tạo Portfolio là khâu tinh gọn và hệ thống hóa thông tin. Việc biên tập lại kiến thức từ góc nhìn thiết kế UI/UX đòi hỏi sự kiên nhẫn. Trong tương lai, mình sẽ dùng kiến trúc nền tảng này làm bàn đạp để tiếp tục nhúng các thuật toán, mô hình Machine Learning cá nhân vào, biến nó thành một <strong>"bảo tàng số"</strong> lưu trữ toàn bộ chặng đường học tập.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end .shell -->
+
+  <script>
+    function navTo(pageId, navEl) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const page = document.getElementById(pageId);
+      if (page) page.classList.add('active');
+      if (navEl) navEl.classList.add('active');
+    }
+    function openDetail(n) {
+      navTo('project-detail-' + n, document.querySelectorAll('.nav-btn')[1]);
+    }
+  </script>
+  <script type="module">
+    // PDF.js cross-device viewer
+    const PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+    const WORKER   = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+
+    const { getDocument, GlobalWorkerOptions } = await import(PDFJS_CDN);
+    GlobalWorkerOptions.workerSrc = WORKER;
+
+    async function initViewer(wrap) {
+      const pdfUrl   = wrap.dataset.pdf;
+      const container = wrap.querySelector('.pdf-canvas-container');
+      const pageInfo  = wrap.querySelector('.pdf-page-info');
+      const btnPrev   = wrap.querySelector('.pdf-btn-prev');
+      const btnNext   = wrap.querySelector('.pdf-btn-next');
+
+      container.innerHTML = '<div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang tải PDF...</div>';
+
+      let pdfDoc = null;
+      let currentPage = 1;
+      let rendering = false;
+
+      try {
+        pdfDoc = await getDocument(pdfUrl).promise;
+      } catch(e) {
+        container.innerHTML = `<div class="pdf-error">Không thể tải PDF. <a href="${pdfUrl}" target="_blank">Tải về tại đây</a>.</div>`;
+        return;
+      }
+
+      const totalPages = pdfDoc.numPages;
+
+      function updateControls() {
+        pageInfo.textContent = `Trang ${currentPage} / ${totalPages}`;
+        btnPrev.disabled = currentPage <= 1;
+        btnNext.disabled = currentPage >= totalPages;
+      }
+
+      async function renderPage(num) {
+        if (rendering) return;
+        rendering = true;
+        container.innerHTML = '<div class="pdf-loading"><div class="pdf-loading-spinner"></div> Đang render...</div>';
+
+        const page = await pdfDoc.getPage(num);
+        const vw   = container.clientWidth || 800;
+        const viewport = page.getViewport({ scale: 1 });
+        const scale    = Math.min((vw - 32) / viewport.width, 2.2);
+        const scaledVp = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        canvas.width  = scaledVp.width;
+        canvas.height = scaledVp.height;
+
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport: scaledVp }).promise;
+
+        container.innerHTML = '';
+        container.appendChild(canvas);
+        container.scrollTop = 0;
+        rendering = false;
+        updateControls();
+      }
+
+      btnPrev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderPage(currentPage); } });
+      btnNext.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; renderPage(currentPage); } });
+
+      await renderPage(1);
+    }
+
+    document.querySelectorAll('.pdf-viewer-wrap').forEach(initViewer);
+  </script>
+
+</body>
+</html>
